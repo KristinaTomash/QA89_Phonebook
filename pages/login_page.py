@@ -2,16 +2,15 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
+from pages.base_page import BasePage
 
-class LoginPage:
+
+class LoginPage(BasePage):
     LOGIN_NAV_LINK = (By.CSS_SELECTOR,"[href='/login']")
     EMAIL_INPUT = (By.CSS_SELECTOR,"input[name='email']")
     PASSWORD_INPUT = (By.CSS_SELECTOR,"input[name='password']")
     LOGIN_BTN = (By.XPATH,"//button[text()='Login']")
     SIGN_OUT_BTN = (By.XPATH,"//button[text()='Sign Out']")
-
-    def __init__(self, driver):
-        self.driver = driver
 
     def open_login_form(self):
         self.driver.find_element(*self.LOGIN_NAV_LINK).click()
