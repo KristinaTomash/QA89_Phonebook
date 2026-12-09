@@ -58,4 +58,9 @@ class ContactPage(BasePage):
         card.click()
 
 
+    def create_contact(self,contact):
+        self.open_contact_form()
+        self.fill_contact_form(contact)
+        self.submit_contact()
+
 
