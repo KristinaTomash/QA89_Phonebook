@@ -11,7 +11,7 @@ def test_edit_contact_name_update(authenticated_driver):
     contact_example = Contact(
         name=fake.name(),
         last_name=fake.last_name(),
-        phone=fake.phone_number(),
+        phone=fake.unique.numerify("05########"),
         email=fake.unique.email(),
         address=fake.address(),
         description=fake.sentence(nb_words=5)
