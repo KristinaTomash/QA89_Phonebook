@@ -1,5 +1,6 @@
-import datetime
+from datetime import datetime
 import re
+from pathlib import Path
 
 import pytest
 from selenium import webdriver
@@ -18,6 +19,7 @@ from utils.selenium_listener import SeleniumEventListener
 
 configure_logger()
 logger = logging.getLogger(__name__)
+SCREENSHOTS_DIR = Path(__file__).parent / "screenshots"
 
 @pytest.fixture(scope="function")
 def driver():
